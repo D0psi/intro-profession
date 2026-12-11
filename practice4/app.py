@@ -8,7 +8,7 @@ from flask import Flask, jsonify, redirect, render_template, request, session, u
 
 from loginom import DEMO_MODE, LOGINOM_URL, LoginomError, check_user_id
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=os.getenv("FLASK_TEMPLATE_FOLDER", "templates"))
 app.secret_key = os.getenv("SECRET_KEY") or token_hex(32)
 app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",

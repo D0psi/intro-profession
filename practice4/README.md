@@ -45,6 +45,8 @@ cp .env.example .env
 
 Загрузите в корень проекта Amvera содержимое папки `practice4` с [amvera.yml](amvera.yml). Для запуска нужны `app.py`, `business-rules.py`, `loginom.py`, `requirements.txt` и папка `templates`. Папка `loginom` нужна для проверки на учебной SQLite-базе, а для рабочего режима полная база находится на стороне Loginom.
 
+При загрузке отдельных файлов через интерфейс Amvera можно положить `templates/index.html` в корень репозитория как `index.html`. В этом случае добавьте переменную окружения `FLASK_TEMPLATE_FOLDER=.`.
+
 Укажите в «Переменных и секретах» значения `LOGINOM_URL`, `GIGA_KEY`, случайный `SECRET_KEY`, `INSTACART_DEMO=0` и `SESSION_COOKIE_SECURE=1`. Сам файл `.env` держите локально. Для генерации случайного ключа можно выполнить `python -c "import secrets; print(secrets.token_hex(32))"`.
 
 В конфигурации используйте порт 8000 и включите `russianTrustedCa`. Если библиотеке GigaChat понадобится явный путь к доверенному хранилищу контейнера, задайте `GIGACHAT_CA_BUNDLE_FILE=/etc/ssl/certs/ca-certificates.crt`. Для локального запуска путь можно задать по [документации GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates). [Документация Amvera по сертификатам](https://docs.amvera.ru/general/FAQ/mincifri-cert.html)
