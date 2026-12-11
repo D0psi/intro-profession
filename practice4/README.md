@@ -43,16 +43,18 @@ cp .env.example .env
 
 ## Публикация в Amvera
 
+[Открыть развёрнутое приложение Instacart](https://instacart-popov-d0psi.msk1.amvera.tech/)
+
 Загрузите в корень проекта Amvera содержимое папки `practice4` с [amvera.yml](amvera.yml). Для запуска нужны `app.py`, `business-rules.py`, `loginom.py`, `requirements.txt` и папка `templates`. Папка `loginom` нужна для проверки на учебной SQLite-базе, а для рабочего режима полная база находится на стороне Loginom.
 
-При загрузке отдельных файлов через интерфейс Amvera можно положить `templates/index.html` в корень репозитория как `index.html`. В этом случае добавьте переменную окружения `FLASK_TEMPLATE_FOLDER=.`.
+При загрузке отдельных файлов через интерфейс Amvera можно положить `templates/index.html` в корень репозитория как `index.html`. Flask найдёт шаблон в корне, если папки `templates` нет.
 
-Укажите в «Переменных и секретах» значения `LOGINOM_URL`, `GIGA_KEY`, случайный `SECRET_KEY`, `INSTACART_DEMO=0` и `SESSION_COOKIE_SECURE=1`. Сам файл `.env` держите локально. Для генерации случайного ключа можно выполнить `python -c "import secrets; print(secrets.token_hex(32))"`.
+Укажите в «Переменных и секретах» значения `LOGINOM_URL`, `HOST=0.0.0.0`, `INSTACART_DEMO=0` и `SESSION_COOKIE_SECURE=1`. Для рекомендаций добавьте `GIGA_KEY` как секрет. Чтобы сессии сохранялись после перезапуска, задайте случайный `SECRET_KEY` как секрет. Ключ можно сгенерировать командой `python -c "import secrets; print(secrets.token_hex(32))"`. Сам файл `.env` держите локально.
 
-В конфигурации используйте порт 8000 и включите `russianTrustedCa`. Если библиотеке GigaChat понадобится явный путь к доверенному хранилищу контейнера, задайте `GIGACHAT_CA_BUNDLE_FILE=/etc/ssl/certs/ca-certificates.crt`. Для локального запуска путь можно задать по [документации GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates). [Документация Amvera по сертификатам](https://docs.amvera.ru/general/FAQ/mincifri-cert.html)
+В конфигурации укажите скрипт `app.py`, порт 8000 и путь постоянного хранилища `/data`. Для GigaChat на Amvera проверьте настройку `russianTrustedCa`. Для локального запуска путь к сертификату можно задать по [документации GigaChat](https://developers.sber.ru/docs/ru/gigachat/certificates). [Документация Amvera по сертификатам](https://docs.amvera.ru/general/FAQ/mincifri-cert.html)
 
 После сборки и запуска добавьте внешний домен в разделе «Домены». Откройте его и проверьте вход, историю и рекомендацию. В задании указана проверка **17 декабря 2026 года**.
 
 ## Прогон проверок
 
-Живой `CheckUserId` вернул одну строку для `1` и пустой список для `999999`. Живой `GetUserHistory` вернул по 10 строк для клиентов `1` и `2` с разными товарами на первом месте. Flask загрузил оба списка через опубликованный REST API, а для `999999` отклонил вход с кодом 404. Запрос к GigaChat с рабочим ключом и запуск в Amvera ещё предстоит проверить.
+Живой `CheckUserId` вернул одну строку для `1` и пустой список для `999999`. Живой `GetUserHistory` вернул по 10 строк для клиентов `1` и `2` с разными товарами на первом месте. Приложение в Amvera загрузило оба списка через опубликованный REST API, а для `999999` отклонило вход. После подключения рабочего ключа нужно проверить ответ GigaChat.
