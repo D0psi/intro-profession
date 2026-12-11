@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.sqlite
 *.pem
+!russian_trusted_root_ca.pem

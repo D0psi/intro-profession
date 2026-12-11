@@ -48,7 +48,15 @@ def history_result(user_id):
                 user_id, rules.build_products_text(rows)
             )
         except Exception as exc:
-            app.logger.warning("Ошибка GigaChat (%s)", type(exc).__name__)
+            cause = exc
+            while cause.__cause__ is not None:
+                cause = cause.__cause__
+            app.logger.warning(
+                "Ошибка GigaChat (%s, причина: %s, HTTP: %s)",
+                type(exc).__name__,
+                type(cause).__name__,
+                getattr(exc, "status_code", None),
+            )
             result["recommendation_error"] = (
                 "Рекомендация сейчас недоступна. История покупок загружена."
             )

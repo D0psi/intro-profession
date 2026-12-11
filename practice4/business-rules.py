@@ -1,6 +1,10 @@
 """История покупок, подготовка промпта и рекомендация."""
 
 import os
+import ssl
+from pathlib import Path
+
+import certifi
 
 from loginom import DEMO_MODE, LoginomError, fetch_rows
 
@@ -51,11 +55,18 @@ def ask_gigachat(user_id: int, products_text: str) -> tuple[str, str]:
     from langchain_core.messages import HumanMessage, SystemMessage
     from langchain_gigachat.chat_models import GigaChat
 
+    ca_bundle_file = os.getenv("GIGACHAT_CA_BUNDLE_FILE") or None
+    ssl_context = None
+    if ca_bundle_file is None:
+        ssl_context = ssl.create_default_context(cafile=certifi.where())
+        ssl_context.load_verify_locations(Path(__file__).with_name("russian_trusted_root_ca.pem"))
+
     llm = GigaChat(
         credentials=GIGA_KEY,
         model="GigaChat-2",
         scope=os.getenv("GIGACHAT_SCOPE", "GIGACHAT_API_PERS"),
-        ca_bundle_file=os.getenv("GIGACHAT_CA_BUNDLE_FILE") or None,
+        ca_bundle_file=ca_bundle_file,
+        ssl_context=ssl_context,
         verify_ssl_certs=True,
         temperature=0.3,
         max_tokens=500,
